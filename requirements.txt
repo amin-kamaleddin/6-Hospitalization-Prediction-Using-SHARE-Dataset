@@ -7,4 +7,5 @@ catboost==1.2.10
 lightgbm==4.6.0
 matplotlib==3.10.9
 shap==0.52.0
+scipy==1.17.1
 ipykernel==7.2.0
