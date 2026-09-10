@@ -11,3 +11,6 @@ new_framework/
 
 # CatBoost training-log byproduct
 catboost_info/
+
+# Local Claude Code config
+.claude/
