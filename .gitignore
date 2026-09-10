@@ -1,0 +1,16 @@
+.DS_Store
+
+# Local machine-specific config (contains your SHARE_W6_DATA_DIR path)
+.env
+
+# Local SHARE microdata (licensed — never commit)
+data/
+
+# Generated pipeline output (derived from licensed SHARE microdata)
+new_framework/
+
+# CatBoost training-log byproduct
+catboost_info/
+
+# Local Claude Code config
+.claude/
