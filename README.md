@@ -7,7 +7,7 @@ Python (pinned versions, see `requirements.txt`):
 pip install -r requirements.txt
 ```
 
-R (required for the Step 2/3 LCA cells in `notebooks/disease_symptom_flags_tier_d.ipynb`
+R (required for the Step 2/3 LCA cells in `notebooks/hospitalization_pipeline.ipynb`
 — not pip-installable):
 ```bash
 brew install r
