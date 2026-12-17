@@ -1,31 +1,20 @@
-# 6-Hospitalization-Prediction-Using-SHARE-Dataset
+# SHARE hospitalization risk
 
-## Setup
+Python pipeline for predicting overnight hospitalization in adults aged 50 or older using the Survey of Health, Ageing and Retirement in Europe (SHARE). It links successive interviews, groups respondents by household and evaluates predictions in a later wave.
 
-Python (pinned versions, see `requirements.txt`):
+## Reproduce the analysis
+
+[Request individual access from SHARE](https://share-eric.eu/data/become-a-user). Use the original Stata ZIP files for waves 5, 6 and 7 (release 9.0.0). Keep their original names, such as `sharew5_rel9-0-0_ALL_datasets_stata.zip`. Store all inputs and outputs outside Git.
+
+Use Python 3.12 and Arial. On macOS, install OpenMP with `brew install libomp`. Run these commands in the repository root, adjusting both paths. Choose an empty work directory.
+
 ```bash
-pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python run.py --data "$HOME/SHARE/archives" --work "$HOME/SHARE/run-01"
 ```
 
-R (required for the Step 2/3 LCA cells in `notebooks/hospitalization_pipeline.ipynb`
-— not pip-installable):
-```bash
-brew install r
-R -e 'install.packages("poLCA", repos="https://cloud.r-project.org")'
-```
+The private work directory contains `cache/` and `results/`. See `python run.py --help` for optional analyses. Run tests without survey data with `python -m unittest discover -s tests`.
 
-Data: point the notebook's Step 1 cell at the directory holding your local
-SHARE `.dta` files by setting the `SHARE_W6_DATA_DIR` environment variable, or
-edit `DATA_DIR` directly in that cell. The pipeline reads **Waves 5, 6 and 7**
-from that one directory — Wave 5 and Wave 6 supply predictors, Wave 6 and Wave 7
-supply outcomes — so all three releases must be present (the variable name is
-historical, from when only Wave 6 was used). SHARE microdata is licensed and
-must never be committed to this repo.
-
-- **Shell**: `export SHARE_W6_DATA_DIR="/path/to/your/SHARE Wave 6 Data File"`
-  before launching Jupyter.
-- **VS Code**: create a `.env` file at the repo root (already git-ignored)
-  containing `SHARE_W6_DATA_DIR=/path/to/your/SHARE Wave 6 Data File`, then
-  reload the window so the Jupyter kernel picks it up. A plain shell
-  `export` won't reach the kernel unless VS Code was launched from that
-  same terminal session.
+Related manuscript under review.

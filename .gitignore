@@ -1,16 +1,28 @@
-.DS_Store
-
-# Local machine-specific config (contains your SHARE_W6_DATA_DIR path)
-.env
-
-# Local SHARE microdata (licensed — never commit)
-data/
-
-# Generated pipeline output (derived from licensed SHARE microdata)
-new_framework/
-
-# CatBoost training-log byproduct
-catboost_info/
-
-# Local Claude Code config
-.claude/
+# Public repository for code only. Ignore new files unless explicitly listed.
+*
+!/.gitignore
+!/.python-version
+!/README.md
+!/requirements.txt
+!/src/
+!/src/share_hosp/
+!/tests/
+!/analysis.py
+!/checks.py
+!/country_comparison.py
+!/country_households.py
+!/dates.py
+!/figures.py
+!/harmonization.py
+!/run.py
+!/src/share_hosp/__init__.py
+!/src/share_hosp/clinical_stats.py
+!/src/share_hosp/cohorts.py
+!/src/share_hosp/evaluation.py
+!/src/share_hosp/feature_search.py
+!/src/share_hosp/feature_sets.py
+!/src/share_hosp/feature_timing.py
+!/src/share_hosp/modeling.py
+!/stage_private.py
+!/table_2.py
+!/tests/test_pipeline.py
